@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ASAT Femina | Anabolic Harmony & Vitality Matrix</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* avoid accidental text selection on buttons, but keep readability */
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 30%, #0a0f1e, #03060c);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', 'Inter', system-ui, -apple-system, 'Courier New', monospace;
+            padding: 1.5rem;
+        }
+
+        /* main glassmorphic container */
+        .asat-core {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(12, 20, 30, 0.55);
+            backdrop-filter: blur(14px);
+            border-radius: 3.5rem;
+            border: 1px solid rgba(210, 180, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 215, 150, 0.1) inset;
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s;
+        }
+
+        /* header area with futuristic badge */
+        .asat-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed rgba(210, 160, 255, 0.5);
+            padding-bottom: 1rem;
+        }
+
+        .asat-title h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD89A, #FFA6C9, #C084FC);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-shadow: 0 0 12px rgba(192, 132, 252, 0.4);
+        }
+
+        .asat-title p {
+            color: #bcb5e6;
+            font-family: monospace;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            word-break: break-word;
+        }
+
+        .vital-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 2rem;
+            padding: 1rem 1.8rem;
+            border: 1px solid rgba(255, 200, 255, 0.2);
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(25, 35, 55, 0.7);
+            border-radius: 1.6rem;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            backdrop-filter: blur(4px);
+            transition: all 0.2s;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a9adcf;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            font-family: 'Orbitron', monospace;
+            color: #FFE6B3;
+            text-shadow: 0 0 6px #ff9f7c;
+            line-height: 1.2;
+        }
+
+        .stat-unit {
+            font-size: 0.7rem;
+            color: #c0b0ff;
+        }
+
+        /* button grid - arousal + longevity matrix */
+        .button-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.4rem;
+            margin: 2rem 0 2rem;
+        }
+
+        .btn-asat {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(244, 162, 224, 0.5);
+            border-radius: 3rem;
+            padding: 1rem 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            color: #f0e9ff;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-asat .btn-icon {
+            font-size: 1.9rem;
+            filter: drop-shadow(0 0 3px #f0a0e0);
+        }
+
+        .btn-asat .btn-desc {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+            font-family: monospace;
+        }
+
+        .btn-asat:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(145deg, #2a3650, #131d30);
+            border-color: #FFB3E6;
+            box-shadow: 0 10px 22px rgba(192, 132, 252, 0.3);
+        }
+
+        .btn-asat:active {
+            transform: translateY(2px);
+            transition: 0.05s;
+        }
+
+        /* special hormone flux display */
+        .hormone-flux {
+            background: #030b14aa;
+            border-radius: 2rem;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0 1rem;
+            border-left: 5px solid #f472b6;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #cbd5f0;
+        }
+
+        .event-log {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 1.5rem;
+            padding: 0.8rem 1.2rem;
+            margin-top: 1.5rem;
+            max-height: 170px;
+            overflow-y: auto;
+            font-size: 0.75rem;
+            font-family: 'Courier New', monospace;
+            color: #b9e0ff;
+        }
+
+        .log-entry {
+            border-bottom: 1px solid #2a345a;
+            padding: 6px 0;
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+        }
+
+        .log-time {
+            color: #ffae70;
+            font-weight: 600;
+        }
+
+        .reset-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid #ff7795;
+            padding: 6px 18px;
+            border-radius: 40px;
+            color: #ffb3cc;
+            font-family: monospace;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .reset-btn:hover {
+            background: #ff336633;
+            border-color: #ff99bb;
+            color: white;
+        }
+
+        footer {
+            font-size: 0.6rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #5f6a8a;
+        }
+
+        @media (max-width: 650px) {
+            .asat-core {
+                padding: 1.3rem;
+            }
+            .stat-value {
+                font-size: 1.4rem;
+            }
+            .btn-asat {
+                padding: 0.7rem 0.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="asat-core">
+    <div class="asat-title">
+        <h1>⚛️ ASAT FEMINA | ANABOLIC AURA ⚛️</h1>
+        <p>✦ anabolic harmonizer • longevity flux • feminine vitality matrix ✦<br>
+        <span style="font-size:0.7rem;">[ASAT multifactorial asset | restore & amplify | arousal + longevity protocol]</span></p>
+    </div>
+
+    <!-- vital dashboard: anabolic index, arousal resonance, longevity -->
+    <div class="vital-stats">
+        <div class="stat-card">
+            <div class="stat-label">⚡ ANABOLIC INDEX</div>
+            <div class="stat-value" id="anabolicValue">78.4</div>
+            <div class="stat-unit">% cellular synthesis</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">🌸 AROUSAL RESONANCE</div>
+            <div class="stat-value" id="arousalValue">62.0</div>
+            <div class="stat-unit">% sensitivity / drive</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">⏳ LONGEVITY FACTOR</div>
+            <div class="stat-value" id="longevityValue">71.2</div>
+            <div class="stat-unit">telomere health index</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">🌀 ASAT RESTORE</div>
+            <div class="stat-value" id="asatReserve">100</div>
+            <div class="stat-unit">regeneration cycles</div>
+        </div>
+    </div>
+
+    <!-- interactive button matrix - designed to influence female anabolic pathways -->
+    <div class="button-panel">
+        <!-- each button triggers specific hormonal / anabolic effects -->
+        <div class="btn-asat" data-effect="anabolic" data-value="4.2" data-arousal="2.5" data-long="1.8" data-cost="3">
+            <div class="btn-icon">🌹💪</div>
+            <div>ESTROGENIC SYNTHESIS</div>
+            <div class="btn-desc">↑ anabolic + arousal · floral restore</div>
+        </div>
+        <div class="btn-asat" data-effect="arousalBoost" data-value="0" data-arousal="7.8" data-long="1.2" data-cost="4">
+            <div class="btn-icon">🔥🌸</div>
+            <div>KUNDALINI AWAKEN</div>
+            <div class="btn-desc">peak arousal flux · sensorial ignition</div>
+        </div>
+        <div class="btn-asat" data-effect="longevity" data-value="1.4" data-arousal="1.8" data-long="5.3" data-cost="4">
+            <div class="btn-icon">🧬✨</div>
+            <div>TELOMERASE ACTIVATION</div>
+            <div class="btn-desc">longevity surge + cellular repair</div>
+        </div>
+        <div class="btn-asat" data-effect="fullBlend" data-value="5.5" data-arousal="4.5" data-long="4.0" data-cost="8">
+            <div class="btn-icon">🌀💗</div>
+            <div>ASAT HARMONY ELIXIR</div>
+            <div class="btn-desc">anabolism·arousal·longevity matrix</div>
+        </div>
+        <div class="btn-asat" data-effect="anabolic" data-value="6.7" data-arousal="1.0" data-long="2.3" data-cost="5">
+            <div class="btn-icon">⚙️💊</div>
+            <div>MYO-INOSITOL ACTIVATOR</div>
+            <div class="btn-desc">muscle integrity · metabolic boost</div>
+        </div>
+        <div class="btn-asat" data-effect="arousalBoost" data-value="0.8" data-arousal="9.2" data-long="0.5" data-cost="5">
+            <div class="btn-icon">💓🕯️</div>
+            <div>SENSUAL NERVE REGEN</div>
+            <div class="btn-desc">↑ clitoral & pelvic sensitivity</div>
+        </div>
+        <div class="btn-asat" data-effect="longevity" data-value="0.9" data-arousal="0.6" data-long="7.4" data-cost="4">
+            <div class="btn-icon">🌿🕰️</div>
+            <div>NAD+ FORTIFY</div>
+            <div class="btn-desc">mitochondrial rejuvenation</div>
+        </div>
+        <div class="btn-asat" data-effect="fullBlend" data-value="3.2" data-arousal="3.8" data-long="3.5" data-cost="6">
+            <div class="btn-icon">🌸🌙</div>
+            <div>LUNAR ANABOLIC RITUAL</div>
+            <div class="btn-desc">cyclical harmony · arousal flow</div>
+        </div>
+    </div>
+
+    <!-- live hormone flux message -->
+    <div class="hormone-flux" id="fluxMessage">
+        ✨ Press any button to start endogenous anabolic cascade. ASAT formula adapts to feminine biochemistry.
+    </div>
+
+    <!-- event log : visual feedback of hormonal interaction -->
+    <div class="event-log" id="eventLog">
+        <div class="log-entry"><span class="log-time">[ASAT]</span> <span>⚡ system ready · anabolic core online · longevity protocols active</span></div>
+        <div class="log-entry"><span class="log-time">[INFO]</span> <span>🔮 press interactive buttons to enhance arousal & cellular renewal</span></div>
+    </div>
+    
+    <div class="reset-area">
+        <button class="reset-btn" id="resetBtn">⟳ RESET BIOMETRICS</button>
+    </div>
+    <footer>
+        🧬 ASAT formula | inspired by David Gomadza — anabolic at its best. Multifactorial restoration, arousal + longevity interface.<br>
+        *simulated biological response for conceptual interaction*
+    </footer>
+</div>
+
+<script>
+    // ---------- ASAT BIOMETRIC STATE ----------
+    // Core metrics: anabolicIndex, arousalIndex, longevityIndex, asatRegenCredits (simulates reserve)
+    let anabolic = 78.4;       // 0-150% range
+    let arousal = 62.0;        // 0-150%
+    let longevity = 71.2;      // 0-150%
+    let regenCredits = 100;    // max 150, min 0, prevents spamming without balance
+
+    // DOM elements
+    const anabolicEl = document.getElementById('anabolicValue');
+    const arousalEl = document.getElementById('arousalValue');
+    const longevityEl = document.getElementById('longevityValue');
+    const asatReserveEl = document.getElementById('asatReserve');
+    const fluxMessageDiv = document.getElementById('fluxMessage');
+    const eventLogDiv = document.getElementById('eventLog');
+
+    // Helper: update UI with new values, clamp bounds
+    function updateUI() {
+        // clamp all metrics realistic boundaries (0 to 150, but arousal & longevity soft cap)
+        anabolic = Math.min(165, Math.max(18, anabolic));
+        arousal = Math.min(175, Math.max(12, arousal));
+        longevity = Math.min(168, Math.max(20, longevity));
+        regenCredits = Math.min(150, Math.max(0, regenCredits));
+        
+        anabolicEl.innerText = anabolic.toFixed(1);
+        arousalEl.innerText = arousal.toFixed(1);
+        longevityEl.innerText = longevity.toFixed(1);
+        asatReserveEl.innerText = Math.floor(regenCredits);
+        
+        // color warnings or high performance hints (just style not mandatory)
+        if(arousal > 120) arousalEl.style.textShadow = "0 0 8px #ff66cc";
+        else arousalEl.style.textShadow = "0 0 6px #ff9f7c";
+        if(longevity > 110) longevityEl.style.color = "#d6ffb0";
+        else longevityEl.style.color = "#FFE6B3";
+    }
+
+    // add log entry with timestamp
+    function addLog(message, emoji = "🌀") {
+        const logDiv = document.getElementById('eventLog');
+        const timeStr = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `<span class="log-time">[${timeStr}]</span> <span>${emoji} ${message}</span>`;
+        logDiv.prepend(entry);
+        // keep scroll reasonable, limit entries length
+        while(logDiv.children.length > 22) logDiv.removeChild(logDiv.lastChild);
+    }
+
+    // set transient flux message (hormonal response)
+    function setFluxMessage(msg, isError = false) {
+        fluxMessageDiv.innerHTML = isError ? `⚠️ ${msg}` : `✨ ${msg}`;
+        fluxMessageDiv.style.borderLeftColor = isError ? "#ff6666" : "#f472b6";
+        setTimeout(() => {
+            if(fluxMessageDiv.innerHTML === `✨ ${msg}` || fluxMessageDiv.innerHTML === `⚠️ ${msg}`) {
+                if(!isError) fluxMessageDiv.innerHTML = `💖 ASAT active · feminine anabolic matrix ready. Press another button.`;
+            }
+        }, 2800);
+    }
+
+    // core function: apply hormonal modulation with cost/regen logic
+    function applyAsatEffect(effectType, anabDelta, arouDelta, longDelta, cost) {
+        // check if enough asat reserve (regen credits)
+        if(regenCredits < cost) {
+            setFluxMessage(`Insufficient ASAT regeneration cycles! Reserve: ${Math.floor(regenCredits)}. Wait or reset.`, true);
+            addLog(`ASAT reserve low (${Math.floor(regenCredits)}) — cannot activate ${effectType}`, "❌");
+            return false;
+        }
+        
+        // apply changes
+        let prevAnabolic = anabolic;
+        let prevArousal = arousal;
+        let prevLongevity = longevity;
+        
+        anabolic = anabolic + anabDelta;
+        arousal = arousal + arouDelta;
+        longevity = longevity + longDelta;
+        regenCredits = regenCredits - cost;
+        
+        // ensure positive & realistic after update
+        anabolic = Math.min(165, Math.max(18, anabolic));
+        arousal = Math.min(175, Math.max(12, arousal));
+        longevity = Math.min(168, Math.max(20, longevity));
+        
+        updateUI();
+        
+        // generate flavor text based on deltas
+        let effectDesc = "";
+        if(anabDelta > 0) effectDesc += `Anabolism +${anabDelta.toFixed(1)}% `;
+        if(arouDelta > 0) effectDesc += `Arousal +${arouDelta.toFixed(1)}% `;
+        if(longDelta > 0) effectDesc += `Longevity +${longDelta.toFixed(1)}% `;
+        if(anabDelta < 0) effectDesc += `Anabolism ${anabDelta.toFixed(1)}% `;
+        if(arouDelta < 0) effectDesc += `Arousal ${arouDelta.toFixed(1)}% `;
+        if(longDelta < 0) effectDesc += `Longevity ${longDelta.toFixed(1)}% `;
+        
+        addLog(`${effectType} activated: ${effectDesc.trim()} | Reserve -${cost}`, "⚡");
+        
+        // special anabolic/arousal synergy messages for women's biochemistry
+        let synergyMsg = "";
+        if(arousal > 110 && anabolic > 100) synergyMsg = "🌸🌿 Supreme feminine vitality! Anabolic-arousal cascade peak.";
+        else if(arousal > 90 && longevity > 95) synergyMsg = "✨ Prolonged youth & sensorial radiance — ASAT restoration harmony.";
+        else if(arousal > 85) synergyMsg = "💗 Arousal pathways activated, endogenous oxytocin-like surge.";
+        else if(anabolic > 105) synergyMsg = "💪 Cellular regeneration & muscular femininity optimized.";
+        else if(longevity > 100) synergyMsg = "⌛ Telomere extension detected · longevity curve enhanced.";
+        else synergyMsg = "🌀 Anabolic equilibrium synchronized · feminine hormone matrix.";
+        
+        if(anabDelta + arouDelta + longDelta > 9) synergyMsg = "🌟 MAJOR ASAT SURGE: longevity, arousal & anabolism unified!";
+        
+        setFluxMessage(synergyMsg);
+        
+        // additional effect: after each action, slight passive regeneration of reserve over time but simulated by small automatic tick? 
+        // but we can also apply auto regen (passive every 12 sec via interval) — will add in init
+        return true;
+    }
+
+    // define button behaviors parsing dataset
+    function handleButtonPress(event) {
+        const btn = event.currentTarget;
+        const effect = btn.getAttribute('data-effect');
+        let anabDelta = parseFloat(btn.getAttribute('data-value') || 0);
+        let arouDelta = parseFloat(btn.getAttribute('data-arousal') || 0);
+        let longDelta = parseFloat(btn.getAttribute('data-long') || 0);
+        let cost = parseInt(btn.getAttribute('data-cost') || 3);
+        
+        // additional variation based on effect type (just in case)
+        let effectPrettyName = "";
+        if(effect === "anabolic") effectPrettyName = "Estrogenic Synthesis";
+        else if(effect === "arousalBoost") effectPrettyName = "Kundalini Arousal";
+        else if(effect === "longevity") effectPrettyName = "Telomerase Surge";
+        else if(effect === "fullBlend") effectPrettyName = "ASAT Harmony Elixir";
+        else effectPrettyName = "ASAT Intervention";
+        
+        // Add small random factor for realism but within bounds (optional: tiny fluctuation ±0.3)
+        let randomFactor = (Math.random() * 0.8) - 0.2;
+        if(effect !== "fullBlend") {
+            // only small tweak to respect formula integrity
+            anabDelta = Math.max(0.1, anabDelta + (randomFactor * 0.3));
+            arouDelta = Math.max(0.1, arouDelta + (randomFactor * 0.2));
+            longDelta = Math.max(0.1, longDelta + (randomFactor * 0.3));
+        } else {
+            anabDelta = anabDelta + (Math.random() * 0.6);
+            arouDelta = arouDelta + (Math.random() * 0.5);
+            longDelta = longDelta + (Math.random() * 0.6);
+        }
+        
+        // round to 1 decimal for clarity
+        anabDelta = Math.round(anabDelta * 10) / 10;
+        arouDelta = Math.round(arouDelta * 10) / 10;
+        longDelta = Math.round(longDelta * 10) / 10;
+        
+        applyAsatEffect(effectPrettyName, anabDelta, arouDelta, longDelta, cost);
+        
+        // extra haptic feedback simulation (optional)
+        btn.style.transform = "scale(0.97)";
+        setTimeout(() => { btn.style.transform = ""; }, 120);
+    }
+
+    // RESET function to default feminine vitality state
+    function resetBiometrics() {
+        anabolic = 78.4;
+        arousal = 62.0;
+        longevity = 71.2;
+        regenCredits = 100;
+        updateUI();
+        addLog("✨ SYSTEM RESET: anabolic baseline restored, arousal normalized, longevity factor recalibrated.", "🔄");
+        setFluxMessage("ASAT reset complete. Feminine hormonal matrix at optimal equilibrium.");
+        // also flush some positive messages
+        fluxMessageDiv.style.borderLeftColor = "#f472b6";
+    }
+
+    // Passive regeneration of ASAT reserve over time + small metabolic decay if too high? but nicer: reserve regeneration every 7 sec
+    let regenInterval;
+    function startPassiveRegen() {
+        if(regenInterval) clearInterval(regenInterval);
+        regenInterval = setInterval(() => {
+            // slowly regenerate reserve (up to 150) at rate 0.6 per 7 sec, also very slight natural anabolic drifts
+            if(regenCredits < 145) {
+                let regenAmount = 0.7 + (Math.random() * 0.4);
+                regenCredits = Math.min(150, regenCredits + regenAmount);
+                updateUI();
+                // add log only occasionally not flooding
+                if(Math.random() < 0.25) addLog(`ASAT regeneration cycle +${regenAmount.toFixed(1)} reserve`, "🌱");
+            } else if(regenCredits < 150) {
+                regenCredits = Math.min(150, regenCredits + 0.3);
+                updateUI();
+            }
+            
+            // optional: very minor drift for anabolic & arousal (homeostasis, but only if user not active, but still fun)
+            // subtle natural drift toward equilibrium: if arousal > 85 and no button presses for a while (we apply small gentle decrease)
+            // but no big changes to not annoy, just 0.05 per interval? extremely subtle
+            if(arousal > 95 && Math.random() < 0.4) {
+                arousal = Math.max(40, arousal - 0.12);
+                updateUI();
+            }
+            if(anabolic > 110 && Math.random() < 0.3) {
+                anabolic = Math.max(45, anabolic - 0.1);
+                updateUI();
+            }
+            if(longevity > 115 && Math.random() < 0.3) {
+                longevity = Math.max(50, longevity - 0.08);
+                updateUI();
+            }
+        }, 7200);
+    }
+    
+    // Attach button listeners
+    function bindButtons() {
+        const btns = document.querySelectorAll('.btn-asat');
+        btns.forEach(btn => {
+            btn.removeEventListener('click', handleButtonPress);
+            btn.addEventListener('click', handleButtonPress);
+        });
+        const resetBtn = document.getElementById('resetBtn');
+        if(resetBtn) {
+            resetBtn.removeEventListener('click', resetBiometrics);
+            resetBtn.addEventListener('click', resetBiometrics);
+        }
+    }
+    
+    // initial message & start passive regen
+    function init() {
+        updateUI();
+        bindButtons();
+        startPassiveRegen();
+        addLog("ASAT formula online: multifactorial asset ready (anabolic/catabolic modulation).", "🧬");
+        addLog("💃 Feminine arousal & longevity pathways unlocked — press interactive buttons.", "🌸");
+        setFluxMessage("Anabolism at its best. Touch any button to harmonize vitality & sensual energy.");
+    }
+    
+    init();
+</script>
+</body>
+  </html>
